@@ -1,0 +1,35 @@
+
+def primeiro_nome(nome):
+    partes = nome.split()
+    return partes[0]
+
+
+def nome_do_meio(nome):
+    partes = nome.split()
+    if len(partes) > 2:
+        return " ".join(partes[1:-1])
+    else:
+        return "Não possui nome do meio"
+
+
+def sobrenome(nome):
+    partes = nome.split()
+    if len(partes) > 1:
+        return partes[-1]
+    else:
+        return "Não possui sobrenome"
+
+
+# Programa principal
+nome = input("Digite seu nome completo (ou FIM para encerrar): ")
+
+while nome.upper() != "FIM":
+
+    print("Primeiro nome:", primeiro_nome(nome))
+    print("Nome do meio:", nome_do_meio(nome))
+    print("Sobrenome:", sobrenome(nome))
+
+    print()
+    nome = input("Digite seu nome completo (ou FIM para encerrar): ")
+
+print("Programa encerrado!")
