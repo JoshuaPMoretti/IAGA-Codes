@@ -1,0 +1,13 @@
+import pandas as pd
+
+df = pd.read_csv("PRF_2026_10000.csv", sep=";", encoding="utf-8-sig", decimal=",")
+
+print(df.shape)
+df[["id", "uf", "tipo_envolvido", "estado_fisico"]].head(3)
+
+vitimas = ["feridos_leves", "feridos_graves", "mortos"]
+
+print(df[vitimas].sum(axis=0))   #total de cada coluna
+
+df["total_vitimas"] = df[vitimas].sum(axis=1)   #total por linha
+df[vitimas + ["total_vitimas"]].head(4)
