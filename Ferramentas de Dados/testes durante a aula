@@ -1,3 +1,5 @@
+#apenas testes do que apareceu nos slides
+
 import pandas as pd
 
 df = pd.read_csv("PRF_2026_10000.csv", sep=";", encoding="utf-8-sig", decimal=",")
@@ -11,3 +13,6 @@ print(df[vitimas].sum(axis=0))   #total de cada coluna
 
 df["total_vitimas"] = df[vitimas].sum(axis=1)   #total por linha
 df[vitimas + ["total_vitimas"]].head(4)
+
+#começando os códigos da aula, até acima o eram os testes apresentados nos slides
+
